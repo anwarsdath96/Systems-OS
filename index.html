@@ -814,12 +814,15 @@ input:focus,select:focus{border-color:#687382}
 }
 .sidebar-email{
   color:#aeb4bd;
-  font-size:11px;
-  line-height:1.35;
-  margin-bottom:9px;
+  font-size:11.5px;
+  line-height:1.2;
+  margin-bottom:0;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  flex:1;
+  min-width:0;
+  max-width:calc(100% - 28px);
 }
 .sidebar-logout{
   width:100%;
@@ -1115,6 +1118,72 @@ input:focus,select:focus{border-color:#687382}
   }
 }
 
+
+
+/* Auto-save active — hide manual Save buttons */
+.save-btn, .save-row, .notes-save, .game-actions .save-btn, .domain-def-save{
+  display:none !important;
+}
+
+/* Auto-save status circle — ring style */
+.save-status-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:8px;
+  min-height:22px;
+  width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.save-status-circle{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  flex:0 0 18px;
+  position:relative;
+  background:transparent;
+  border:2.5px solid #4fd18a;
+  box-sizing:border-box;
+  transition:border-color .25s ease;
+}
+.save-status-circle.saved{
+  border-color:#4fd18a;
+}
+.save-status-circle.dirty{
+  border-color:#ef6973;
+}
+.save-status-circle.saving{
+  border-color:rgba(240,138,26,.25);
+}
+.save-status-circle.error{
+  border-color:#f08a1a;
+}
+.save-status-circle .progress{
+  position:absolute;
+  inset:-2.5px;
+  border-radius:50%;
+  border:2.5px solid transparent;
+  border-top-color:#f08a1a;
+  border-right-color:#f08a1a;
+  opacity:0;
+  transform:rotate(-90deg);
+  transition:opacity .2s;
+}
+.save-status-circle.saving .progress{
+  opacity:1;
+  animation:save-spin 1s linear infinite;
+}
+@keyframes save-spin{
+  to{transform:rotate(270deg);}
+}
+.save-status-label{
+  font-size:10px;
+  color:#858c96;
+  white-space:nowrap;
+}
+
 /* =========================================================
    PERSONAL OS — MODERN DARK VISUAL SYSTEM
    Visual-only redesign: no HTML structure or JS behavior changed.
@@ -1257,7 +1326,7 @@ button:active{transform:translateY(1px)}
 .sidebar-group{color:#627386;font-size:9px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;padding:10px 8px 5px}
 
 .sidebar-account{margin-top:auto;padding:12px 8px 4px;border-top:1px solid var(--line)}
-.sidebar-email{color:#9caaba;font-size:10px;line-height:1.35;margin-bottom:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-email{color:#9caaba;font-size:11.5px;line-height:1.2;margin-bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;max-width:calc(100% - 28px)}
 .sidebar-logout{width:100%;font-size:11px;padding:8px 10px}
 .logout-btn{border:1px solid var(--line);background:#0d141c;color:#91a0b0;padding:8px 11px;border-radius:8px;cursor:pointer;font-size:11px}
 .logout-btn:hover{border-color:var(--line-strong);color:#fff;background:#121c26}
@@ -1427,6 +1496,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
   #domainWorkspaceShell.is-domain-active > #placeholderPage,
   #domainWorkspaceShell.is-domain-active > #writingDomainPage,
   #domainWorkspaceShell.is-domain-active > #gameDomainPage,
+  #domainWorkspaceShell.is-domain-active > #fitnessDomainPage,
   #domainWorkspaceShell.is-domain-active > #engineDashboardPage,
   #domainWorkspaceShell.is-domain-active > #overviewPage,
   #domainWorkspaceShell.is-domain-active > #entryHubPage,
@@ -2708,6 +2778,145 @@ body.light-mode #osNotes textarea{color:#243449}
 body.light-mode *{scrollbar-color:rgba(70,90,115,.4) transparent}
 body.light-mode *::-webkit-scrollbar-thumb{background:rgba(70,90,115,.35);background-clip:padding-box}
 body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);background-clip:padding-box}
+
+#personalSectionNav{margin:0 0 12px}
+#domainWorkspaceShell.is-domain-active #personalSectionNav{margin:0 0 12px}
+
+/* =========================================================
+   FITNESS DOMAIN — Entry sub-views
+   ========================================================= */
+#fitnessDomainPage{display:none}
+#fitnessDomainPage .fitness-shell{max-width:100%}
+#fitnessDomainPage .fitness-window{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(13,20,28,.94),rgba(9,15,21,.94));
+  padding:20px 22px 18px;
+  min-height:0;
+  box-sizing:border-box;
+}
+#fitnessDomainPage .fitness-subtabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+#fitnessDomainPage .fitness-subtab{
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  color:var(--text-2);
+  border-radius:9px;
+  padding:9px 16px;
+  font-weight:650;
+  cursor:pointer;
+  font-size:12px;
+}
+#fitnessDomainPage .fitness-subtab.active{
+  background:#1c3b63;
+  border-color:#528bd0;
+  color:#fff;
+}
+#fitnessDomainPage .fitness-view{display:none}
+#fitnessDomainPage .fitness-view.active{display:block}
+#fitnessDomainPage .fitness-panel{display:none}
+#fitnessDomainPage .fitness-panel.active{display:block}
+#fitnessDomainPage .fitness-card{
+  background:linear-gradient(145deg,#111d2c,#0e1825);
+  border:1px solid #20334a;
+  border-radius:12px;
+  padding:20px;
+  min-height:280px;
+}
+#fitnessDomainPage h3.fitness-h3{
+  font-size:16px;
+  margin:0 0 8px;
+  color:var(--text);
+}
+#fitnessDomainPage .fitness-placeholder{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+}
+#fitnessDomainPage .fitness-note{
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  padding:14px 16px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#080e14;
+  color:#edf3f8;
+  font-size:14px;
+  line-height:1.6;
+  outline:none;
+  margin-top:8px;
+  box-sizing:border-box;
+}
+#fitnessDomainPage .fitness-note:focus{
+  border-color:rgba(101,169,255,.55);
+  box-shadow:0 0 0 3px rgba(72,134,204,.08);
+}
+#fitnessDomainPage .save-row{margin-top:14px;display:flex;justify-content:flex-end;}
+
+
+
+/* Systems OS — Fitness Entry workspace sizing (scoped) */
+#fitnessDomainPage[style*="display: block"]{
+  display:flex!important;
+  flex:1 1 auto;
+  min-height:0;
+  height:auto;
+  flex-direction:column;
+}
+@media (min-width:769px){
+  #fitnessDomainPage[style*="display: block"] .fitness-shell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage[style*="display: block"] .fitness-window{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage[style*="display: block"] #fitnessEntryView{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage .fitness-subtabs{flex:0 0 auto;gap:6px;margin-bottom:14px;}
+  #fitnessDomainPage .fitness-subtab{padding:7px 12px;}
+  #fitnessDomainPage .fitness-panel.active{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage .fitness-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage .fitness-note{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;resize:none;}
+  #fitnessDomainPage .save-row{margin-top:14px;flex:0 0 auto;justify-content:flex-end;}
+}
+
+
+/* Fitness Domain — Light Mode consistency fix (scoped only) */
+body.light-mode #fitnessDomainPage .fitness-window{
+  background:linear-gradient(180deg,#f7f9fc,#edf2f7)!important;
+  border-color:#d3dde8!important;
+}
+body.light-mode #fitnessDomainPage .fitness-card{
+  background:linear-gradient(145deg,#ffffff,#f5f8fb)!important;
+  border-color:#d3dde8!important;
+}
+body.light-mode #fitnessDomainPage .fitness-subtab{
+  background:#f6f8fb!important;color:#52647b!important;border-color:#d3dde8!important;
+}
+body.light-mode #fitnessDomainPage .fitness-subtab:hover{
+  background:#edf4fb!important;color:#243b58!important;
+}
+body.light-mode #fitnessDomainPage .fitness-subtab.active{
+  background:#285b91!important;color:#fff!important;border-color:#285b91!important;
+}
+body.light-mode #fitnessDomainPage .fitness-note{
+  background:#fff!important;color:#243449!important;border-color:#d3dde8!important;
+}
+body.light-mode #fitnessDomainPage .fitness-note::placeholder{color:#9aa7b7!important}
+body.light-mode #fitnessDomainPage .fitness-note:focus{
+  border-color:rgba(101,169,255,.65)!important;
+  box-shadow:0 0 0 3px rgba(72,134,204,.10)!important;
+}
+body.light-mode #fitnessDomainPage .save-row .save-btn,
+body.light-mode #fitnessDomainPage .save-row button{
+  background:#e8eef6!important;color:#1d3553!important;border-color:#c7d5e5!important;
+}
+body.light-mode #fitnessDomainPage .save-row .save-btn:hover,
+body.light-mode #fitnessDomainPage .save-row button:hover{
+  background:#dce9f8!important;
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2782,7 +2991,12 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
       <div class="sidebar-title" id="sidebarTitle" style="display:none"></div>
       <div id="sidebarItems"></div>
       <div class="sidebar-account">
-        <div class="sidebar-email" id="userEmail"></div>
+        <div class="save-status-wrap">
+          <div class="sidebar-email" id="userEmail"></div>
+          <div class="save-status-circle saved" id="saveStatusCircle" title="Saved">
+            <div class="progress"></div>
+          </div>
+        </div>
         <button class="logout-btn sidebar-logout" onclick="logout()">Log out</button>
       </div>
     </aside>
@@ -2813,6 +3027,10 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
               <button class="range-btn dash-range-30" onclick="setDashRange(30)">Last 30 days</button>
             </div>
           </div>
+        </div>
+        <div id="personalSectionNav" class="domain-sections" style="display:none">
+          <button class="domain-section-btn" data-personal-section="dashboard" onclick="selectPersonalSection('dashboard')">Dashboard</button>
+          <button class="domain-section-btn" data-personal-section="definition" onclick="selectPersonalSection('definition')">Definition</button>
         </div>
 
         <section id="todayPage">
@@ -2965,10 +3183,6 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
         </section>
 
         <section id="dashboardPage" style="display:none">
-          <div class="dash-toolbar">
-            <button class="def-btn" onclick="openSystemDefinition('Sleep')">System Definition</button>
-            <div></div>
-          </div>
           <div class="metrics">
             <div class="metric">
               <div class="metric-label" id="avgHoursLabel">AVG SLEEP · 7 DAYS</div>
@@ -2994,13 +3208,13 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
 
           <div class="chart-card">
             <div class="chart-card-head">
-              <div class="chart-title">Sleep Duration</div>
+              <div class="chart-title">Wake Up Time</div>
               <div class="range-toggle">
                 <button class="range-btn sleep-range-7 active" onclick="setSleepDashRange(7)">Last 7 days</button>
                 <button class="range-btn sleep-range-30" onclick="setSleepDashRange(30)">Last 30 days</button>
               </div>
             </div>
-            <div class="chart" id="hoursChart"></div>
+            <div class="chart" id="wakeChart"></div>
           </div>
 
           <div class="chart-card">
@@ -3009,8 +3223,8 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
           </div>
 
           <div class="chart-card">
-            <div class="chart-title">Wake Up Time</div>
-            <div class="chart" id="wakeChart"></div>
+            <div class="chart-title">Sleep Duration</div>
+            <div class="chart" id="hoursChart"></div>
           </div>
         </section>
 
@@ -3058,7 +3272,6 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
 
         <section id="engineDashboardPage" style="display:none">
           <div class="dash-toolbar">
-            <button class="def-btn" id="engineDefBtn" onclick="openSystemDefinition()">System Definition</button>
             <div class="range-toggle">
               <button class="range-btn dash-range-7 active" onclick="setDashRange(7)">Last 7 days</button>
               <button class="range-btn dash-range-30" onclick="setDashRange(30)">Last 30 days</button>
@@ -3073,6 +3286,7 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
             <button class="domain-section-btn" data-domain-section="entry" onclick="selectDomainSection('entry')">Entry</button>
             <button class="domain-section-btn" data-domain-section="dashboard" onclick="selectDomainSection('dashboard')">Dashboard</button>
             <button class="domain-section-btn" data-domain-section="definition" onclick="selectDomainSection('definition')">Definition</button>
+            <button class="domain-section-btn" data-domain-section="notes" id="domainNotesBtn" onclick="selectDomainSection('notes')" style="display:none">Notes</button>
           </div>
           <div id="domainSectionPanel" class="domain-section-panel" style="display:none">
             <strong id="domainSectionTitle" style="display:none">Money</strong>
@@ -3084,9 +3298,7 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
           </div>
           <div class="save-row domain-def-save" id="domainDefSaveRow" style="display:none"><button class="save-btn" id="saveDomainDefinitionBtn" onclick="saveSystemDefinition()" title="Save definition">Save</button></div>
           <div id="genericPlaceholderContent">
-            <div class="dash-toolbar" style="justify-content:flex-start;margin-bottom:18px">
-              <button class="def-btn" id="placeholderDefBtn" onclick="openSystemDefinition()">System Definition</button>
-            </div>
+
             <strong id="placeholderTitle">System</strong>
             <div id="placeholderBody">This system workspace is ready to be configured. Open System Definition to describe what this system is.</div>
           </div>
@@ -3393,6 +3605,68 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
           </div>
         </section>
 
+        <section id="fitnessDomainPage" style="display:none">
+          <div class="fitness-shell">
+            <div class="fitness-window">
+              <section id="fitnessEntryView" class="fitness-view active">
+                <div class="fitness-subtabs" id="fitnessSubtabs">
+                  <button type="button" class="fitness-subtab active" data-fitness="resistance">Resistance</button>
+                  <button type="button" class="fitness-subtab" data-fitness="cardio">Cardio</button>
+                  <button type="button" class="fitness-subtab" data-fitness="calisthenics">Calisthenics</button>
+                  <button type="button" class="fitness-subtab" data-fitness="swimming">Swimming</button>
+                  <button type="button" class="fitness-subtab" data-fitness="sports">Sports</button>
+                </div>
+                <div id="fitnessResistancePanel" class="fitness-panel active">
+                  <div class="fitness-card">
+                    <textarea id="fitnessResistanceText" class="fitness-note" placeholder="Notes for Resistance training…"></textarea>
+                    <div class="save-row">
+                      <button type="button" class="save-btn" id="saveFitnessResistance" onclick="saveFitnessNote('Resistance')">Save</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="fitnessCardioPanel" class="fitness-panel">
+                  <div class="fitness-card">
+                    <textarea id="fitnessCardioText" class="fitness-note" placeholder="Notes for Cardio…"></textarea>
+                    <div class="save-row">
+                      <button type="button" class="save-btn" id="saveFitnessCardio" onclick="saveFitnessNote('Cardio')">Save</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="fitnessCalisthenicsPanel" class="fitness-panel">
+                  <div class="fitness-card">
+                    <textarea id="fitnessCalisthenicsText" class="fitness-note" placeholder="Notes for Calisthenics…"></textarea>
+                    <div class="save-row">
+                      <button type="button" class="save-btn" id="saveFitnessCalisthenics" onclick="saveFitnessNote('Calisthenics')">Save</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="fitnessSwimmingPanel" class="fitness-panel">
+                  <div class="fitness-card">
+                    <textarea id="fitnessSwimmingText" class="fitness-note" placeholder="Notes for Swimming…"></textarea>
+                    <div class="save-row">
+                      <button type="button" class="save-btn" id="saveFitnessSwimming" onclick="saveFitnessNote('Swimming')">Save</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="fitnessSportsPanel" class="fitness-panel">
+                  <div class="fitness-card">
+                    <textarea id="fitnessSportsText" class="fitness-note" placeholder="Notes for Sports…"></textarea>
+                    <div class="save-row">
+                      <button type="button" class="save-btn" id="saveFitnessSports" onclick="saveFitnessNote('Sports')">Save</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section id="fitnessDashboardView" class="fitness-view">
+                <div class="fitness-card">
+                  <h3 class="fitness-h3">Fitness Dashboard</h3>
+                  <p class="fitness-placeholder">Dashboard views for Resistance, Cardio, Calisthenics, Swimming, and Sports will be built here.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
         <section id="systemDefinitionPage" style="display:none">
           <div class="card">
             <div class="card-title" id="systemDefinitionTitle">System Definition</div>
@@ -3476,7 +3750,7 @@ const supabaseClient = (SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.inc
 const qualityNames = {1:"Worst",2:"Bad",3:"Okay",4:"Good",5:"Best"};
 const qualityPills = {1:"pill-worst",2:"pill-bad",3:"pill-okay",4:"pill-good",5:"pill-best"};
 const personalGroups = [
-  {title:"Systems", blocks:[["Morning","Night"],["Sleep","Workout","Meditation","Diet","NoPMO"],["Scrolling","Journaling","Reading","Calisthenics"]]},
+  {title:"Systems", blocks:[["Morning","Night"],["NoPMO","Sleep","Workout","Meditation","Diet"],["Scrolling","Journaling","Stillness"]]},
   {title:"", blocks:[["Errands"]]}
 ];
 const productivityGroups = [
@@ -3486,9 +3760,9 @@ const productivityGroups = [
   {blocks:[["Year"]]}
 ];
 const domainGroups = [
-  {blocks:[["Writing","Projects"]]},
-  {blocks:[["Money","Fitness","Game"]]},
-  {blocks:[["Speaking","Upskilling"]]}
+  {blocks:[["Fitness","Game"]]},
+  {blocks:[["Money","Projects","Upskilling"]]},
+  {blocks:[["Speaking","Reading"]]}
 ];
 const layerItems = {
   1: [...personalGroups[0].blocks.flat(),"Errands"],
@@ -3512,8 +3786,8 @@ function simpleTrackerQuestion(name){
     "NoPMO":"Did you follow NoPMO today?",
     "Scrolling":"Did you stay off mindless scrolling today?",
     "Journaling":"Did you journal today?",
+    "Stillness":"Did you practice Stillness today?",
     "Reading":"Did you read today?",
-    "Calisthenics":"Did you do calisthenics today?",
     "Grooming - Hair, spa":"Did you do grooming today?",
     "Laundry":"Did you do laundry today?",
     "Wardrobe":"Did you handle wardrobe today?",
@@ -3534,13 +3808,12 @@ function blankEntryHub(){
     Morning:{value:""},
     Night:{value:""},
     Sleep:{durationBand:"",quality:"",wakeTime:""},
-    Workout:{gym:"",cardio:""},
+    Workout:{gym:"",cardio:"",calisthenics:""},
     Meditation:{morning:"",night:""},
     Diet:{value:""},
     Scrolling:{value:""},
     Journaling:{value:""},
-    Reading:{value:"",duration:null},
-    Calisthenics:{value:""},
+    Stillness:{value:""},
     NoPMO:{value:"",tier:""}
   };
 }
@@ -3770,6 +4043,7 @@ async function onSignedIn(user){
 
 async function initializeApp(){
   renderSidebar();
+  setSaveStatus("saved");
   if(!isConfigured()){
     showAuth();
     setAuthMessage("Setup required: add your Supabase project URL and publishable key to index.html.","error");
@@ -3821,6 +4095,7 @@ async function getEntriesExact(systemName, startDate=null, endDate=null){
 function engineForSystem(systemName){
   if(systemName==="Outcomes") return "Personal Engine";
   if(systemName==="Productivity Outcomes") return "Productivity Engine";
+  if(systemName.startsWith("Fitness ")) return "Domain Engine";
   if(layerItems[1].includes(systemName)) return "Personal Engine";
   if(layerItems[2].includes(systemName)) return "Productivity Engine";
   if(layerItems[3].includes(systemName)) return "Domain Engine";
@@ -3914,7 +4189,7 @@ function ensureOSNotes(){
   if(notes) return notes;
   notes=document.createElement("div");
   notes.id="osNotes";
-  notes.innerHTML=`<div class="notes-head"><div class="notes-title">Notes</div></div>
+  notes.innerHTML=`<div class="notes-head"></div>
     <div class="notes-card">
       <textarea id="osNotesText" placeholder="Write a note…"></textarea>
     </div>
@@ -3937,6 +4212,88 @@ function flashSaved(btn){
   clearTimeout(btn._savedTimer);
   btn._savedTimer=setTimeout(()=>{btn.classList.remove("saved");btn.textContent="Save";},900);
 }
+
+/* ==============================
+   AUTO-SAVE + STATUS CIRCLE
+   ============================== */
+let autoSaveTimer = null;
+let saveStatus = "saved"; // saved | dirty | saving | error
+function setSaveStatus(state){
+  saveStatus = state;
+  const el = document.getElementById("saveStatusCircle");
+  if(!el) return;
+  el.classList.remove("saved","dirty","saving","error");
+  el.classList.add(state);
+  const titles = {saved:"Saved", dirty:"Unsaved changes", saving:"Saving…", error:"Save failed"};
+  el.title = titles[state] || "";
+}
+function markDirty(){
+  if(saveStatus === "saving") return;
+  setSaveStatus("dirty");
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(triggerAutoSave, 2000);
+}
+async function triggerAutoSave(){
+  if(saveStatus !== "dirty") return;
+  setSaveStatus("saving");
+  try{
+    const ok = await performAutoSave();
+    setSaveStatus(ok ? "saved" : "error");
+  }catch(e){
+    console.error(e);
+    setSaveStatus("error");
+  }
+}
+async function performAutoSave(){
+  // Entry hub (personal / productivity)
+  if(workspaceMode === "entry" && currentUser){
+    return await saveEntryHub(true);
+  }
+  // OS Notes
+  const notesBox = document.getElementById("osNotesText");
+  if(notesBox && document.getElementById("osNotes")?.classList.contains("is-active")){
+    const ok = await saveSystemEntry("Notes", OS_NOTES_DATE, {text: notesBox.value});
+    return !!ok;
+  }
+  // Domain notes / definition textareas
+  const defBox = document.getElementById("domainDefinitionText");
+  if(defBox && defBox.offsetParent !== null){
+    const name = (layerItems[3]||[])[currentItem-1] || "";
+    if(name){
+      const ok = await saveSystemEntry(name + " Notes", NOTES_DATE || "1970-01-03", {text: defBox.value});
+      return !!ok;
+    }
+  }
+  // System definition
+  const sysDef = document.querySelector("#systemDefinitionPage textarea.definition-note");
+  if(sysDef && sysDef.offsetParent !== null && definitionSystem){
+    const ok = await saveSystemEntry(definitionSystem, DEFINITION_DATE, {text: sysDef.value, bullets: []});
+    return !!ok;
+  }
+  // Fitness notes
+  for(const key of (typeof FITNESS_NOTE_KEYS !== "undefined" ? FITNESS_NOTE_KEYS : [])){
+    const box = document.getElementById(fitnessNoteTextId(key));
+    if(box && box.offsetParent !== null){
+      const ok = await saveSystemEntry(fitnessNoteSystem(key), FITNESS_NOTE_DATE, {text: box.value});
+      return !!ok;
+    }
+  }
+  // Generic: if nothing matched, treat as success (no-op)
+  return true;
+}
+
+// Hook textareas for auto-save
+function bindAutoSaveInputs(){
+  document.querySelectorAll("textarea").forEach(ta=>{
+    if(ta.dataset.autosaveBound) return;
+    ta.dataset.autosaveBound = "1";
+    ta.addEventListener("input", markDirty);
+  });
+}
+document.addEventListener("DOMContentLoaded", bindAutoSaveInputs);
+// Also rebind periodically in case of dynamic content
+setInterval(bindAutoSaveInputs, 2000);
+
 async function saveOSNotes(){
   const box=document.getElementById("osNotesText");
   const btn=document.getElementById("osNotesSave");
@@ -3992,6 +4349,7 @@ function sidebarIcon(name){
     Diet:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/>',
     Scrolling:'<path d="M8 6 4 12l4 6M16 6l4 6-4 6"/>',
     Journaling:'<path d="M6 4h11a1 1 0 0 1 1 1v16H7a1 1 0 0 1-1-1V4z"/><path d="M9 4v16"/>',
+    Stillness:'<path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 8v4l2 2"/>',
     Reading:'<path d="M12 6c-2-1.4-5-1.6-8-.8v13c3-.8 6-.6 8 .8 2-1.4 5-1.6 8-.8V5.2c-3-.8-6-.6-8 .8z"/>',
     Calisthenics:'<path d="M9 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM15 11c-2 0-3 2-3 4v6M8 11h5l2 3"/>',
     NoPMO:'<path d="M12 3 5 6v6c0 5 3.2 8.2 7 9 3.8-.8 7-4 7-9V6z"/>',
@@ -4579,18 +4937,50 @@ function resetDomainChrome(){
   if(generic) generic.style.display="none";
 }
 function hideWorkspacePages(){
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage"].forEach(id=>{
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display="none";
   });
   resetDomainChrome();
 }
 let domainSection="dashboard";
+function syncDomainNotesBtn(){
+  const btn=document.getElementById("domainNotesBtn");
+  if(!btn) return;
+  const name=(layerItems[3]||[])[currentItem-1]||"";
+  btn.style.display=(currentLayer===3 && name==="Game")?"inline-flex":"none";
+}
 async function selectDomainSection(section){
   domainSection=section;
+  syncDomainNotesBtn();
   const isDomain = currentLayer===3 && currentItem>0;
   document.querySelectorAll("#domainSectionNav .domain-section-btn").forEach(btn=>{
     btn.classList.toggle("active", btn.dataset.domainSection===section);
   });
+  if(section==="notes" && isDomain){
+    const name=(layerItems[3]||[])[currentItem-1]||"Game";
+    workspaceMode="system";
+    currentPage="notes";
+    hideWorkspacePages();
+    document.getElementById("placeholderPage").style.display="flex";
+    document.getElementById("genericPlaceholderContent").style.display="none";
+    document.getElementById("domainSectionNav").style.display="flex";
+    const panel=document.getElementById("domainSectionPanel");
+    panel.style.display="flex";
+    panel.classList.add("is-definition");
+    document.getElementById("domainSectionTitle").style.display="none";
+    document.getElementById("domainSectionDescription").style.display="none";
+    document.getElementById("domainDefinitionEditor").style.display="flex";
+    const defSave=document.getElementById("domainDefSaveRow"); if(defSave) defSave.style.display="flex";
+    document.getElementById("workspaceTitle").textContent=name;
+    document.getElementById("workspaceSub").textContent="";
+    const rows=await getEntries(name+" Notes",NOTES_DATE,NOTES_DATE);
+    const saved=rows[NOTES_DATE];
+    document.getElementById("domainDefinitionText").value=saved?.text||"";
+    document.getElementById("domainDefinitionText").placeholder="Write notes for "+name+"…";
+    const btn=document.getElementById("saveDomainDefinitionBtn");
+    if(btn){ btn.classList.remove("saved"); btn.onclick=saveDomainNotes; }
+    return;
+  }
   if(section==="definition" && isDomain){
     definitionSystem=(layerItems[3]||[])[currentItem-1]||"Money";
     workspaceMode="system";
@@ -4614,12 +5004,18 @@ async function selectDomainSection(section){
     const saved=rows[DEFINITION_DATE];
     document.getElementById("domainDefinitionText").value=saved?.text||(Array.isArray(saved?.bullets)?saved.bullets.join("\n"):"");
     const btn=document.getElementById("saveDomainDefinitionBtn");
-    if(btn) btn.classList.remove("saved");
+    if(btn){ btn.classList.remove("saved"); btn.onclick=saveSystemDefinition; }
+    const ta=document.getElementById("domainDefinitionText");
+    if(ta) ta.placeholder="Describe this domain system. One point per line.";
     return;
   }
   const editor=document.getElementById("domainDefinitionEditor");
   if(editor) editor.style.display="none";
   const defSave=document.getElementById("domainDefSaveRow"); if(defSave) defSave.style.display="none";
+  const saveBtn=document.getElementById("saveDomainDefinitionBtn");
+  if(saveBtn) saveBtn.onclick=saveSystemDefinition;
+  const ta=document.getElementById("domainDefinitionText");
+  if(ta) ta.placeholder="Describe this domain system. One point per line.";
   const panel=document.getElementById("domainSectionPanel");
   if(panel) panel.classList.remove("is-definition");
   const generic=document.getElementById("genericPlaceholderContent");
@@ -4634,6 +5030,27 @@ async function selectDomainSection(section){
   renderSidebar();
   renderWorkspace();
 }
+function showPersonalNav(section){
+  const nav=document.getElementById("personalSectionNav");
+  if(!nav) return;
+  nav.style.display="flex";
+  nav.querySelectorAll("[data-personal-section]").forEach(b=>b.classList.toggle("active", b.dataset.personalSection===section));
+}
+function hidePersonalNav(){
+  const nav=document.getElementById("personalSectionNav");
+  if(nav) nav.style.display="none";
+}
+async function selectPersonalSection(section){
+  if(currentLayer!==1) return;
+  currentPage=section;
+  workspaceMode="system";
+  if(section==="definition"){
+    await openSystemDefinition(personalSystemName(currentItem));
+    showPersonalNav("definition");
+    return;
+  }
+  await renderWorkspace();
+}
 async function renderWorkspace(){
   if(osMode || !currentUser) return;
   const systemPage=document.getElementById("systemPage");
@@ -4647,9 +5064,10 @@ async function renderWorkspace(){
   const systemName=currentItem>=1?personalSystemName(currentItem):null;
   const isSleep=currentLayer===1 && systemName==="Sleep";
   hideWorkspacePages();
+  hidePersonalNav();
   if(workspaceMode==="overview" || (workspaceMode!=="entry" && workspaceMode!=="outcomes" && currentItem===0 && workspaceMode!=="system")){
     document.getElementById("overviewPage").style.display="block";
-    document.getElementById("workspaceTitle").textContent=overviewConfig(currentLayer).title;
+    document.getElementById("workspaceTitle").textContent="";
     document.getElementById("workspaceSub").textContent="";
     await renderEngineOverview();
     return;
@@ -4671,12 +5089,13 @@ async function renderWorkspace(){
   }
   if(currentPage==="definition"){
     await openSystemDefinition(systemName||definitionSystem||currentEntrySystem());
+    if(currentLayer===1) showPersonalNav("definition");
     return;
   }
   const isWorkout=currentLayer===1 && systemName==="Workout";
   const isMeditation=currentLayer===1 && systemName==="Meditation";
   const isSimpleTracker=currentLayer===1 && systemName && !configuredTrackers.includes(systemName);
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
   if(isSleep){
     document.getElementById("workspaceTitle").textContent="Sleep System";
     document.getElementById("workspaceSub").textContent="";
@@ -4685,14 +5104,15 @@ async function renderWorkspace(){
     else document.getElementById("analyticsPage").style.display="block";
     await renderDateStrip("dateStrip"); await loadSelectedDate();
     if(currentPage==="dashboard"||currentPage==="analytics") await renderDashboard();
+    showPersonalNav("dashboard");
   }else if(isWorkout){
     document.getElementById("workspaceTitle").textContent="Workout"; document.getElementById("workspaceSub").textContent="";
     if(currentPage==="entry"){document.getElementById("workoutPage").style.display="block";await renderDateStrip("workoutDateStrip");await loadWorkoutDate();}
-    else{document.getElementById("engineDashboardPage").style.display="block";await renderEngineDashboard("Workout");}
+    else{document.getElementById("engineDashboardPage").style.display="block";await renderEngineDashboard("Workout");showPersonalNav("dashboard");}
   }else if(isMeditation){
     document.getElementById("workspaceTitle").textContent="Meditation"; document.getElementById("workspaceSub").textContent="";
     if(currentPage==="entry"){document.getElementById("meditationPage").style.display="block";await renderDateStrip("meditationDateStrip");await loadMeditationDate();}
-    else{document.getElementById("engineDashboardPage").style.display="block";await renderEngineDashboard("Meditation");}
+    else{document.getElementById("engineDashboardPage").style.display="block";await renderEngineDashboard("Meditation");showPersonalNav("dashboard");}
   }else if(isSimpleTracker){
     document.getElementById("workspaceTitle").textContent=systemName;
     document.getElementById("workspaceSub").textContent="";
@@ -4704,6 +5124,7 @@ async function renderWorkspace(){
     }else{
       document.getElementById("engineDashboardPage").style.display="block";
       await renderEngineDashboard(systemName);
+      showPersonalNav("dashboard");
     }
   }else{
     // Productivity Engine + Domain Engine systems (and any unconfigured systems).
@@ -4949,6 +5370,7 @@ async function saveSimpleTracker(){
 }
 
 const DEFINITION_DATE="1970-01-01";
+const NOTES_DATE="1970-01-03";
 let definitionSystem="";
 async function openSystemDefinition(name){
   definitionSystem=name||currentEntrySystem();
@@ -4966,6 +5388,13 @@ async function openSystemDefinition(name){
   document.getElementById("systemDefinitionText").value=text;
   const btn=document.getElementById("saveDefinitionBtn");
   if(btn) btn.classList.remove("saved");
+}
+async function saveDomainNotes(){
+  const name=(layerItems[3]||[])[currentItem-1]||"Game";
+  const text=document.getElementById("domainDefinitionText").value;
+  if(await saveSystemEntry(name+" Notes",NOTES_DATE,{text})){
+    flashSaved(document.getElementById("saveDomainDefinitionBtn"));
+  }
 }
 async function saveSystemDefinition(){
   if(!definitionSystem) return;
@@ -4997,9 +5426,8 @@ function hubChoice(label, active, extraClass, onclick, disabled=false){
 function isHubSystemComplete(name, entry){
   if(!entry) return false;
   if(name==="Sleep") return !!(entry.quality && (entry.durationBand||entry.hours));
-  if(name==="Workout") return !!(coerceHubValue(entry.gym) && coerceHubValue(entry.cardio));
+  if(name==="Workout") return !!(coerceHubValue(entry.gym) && coerceHubValue(entry.cardio) && coerceHubValue(entry.calisthenics));
   if(name==="Meditation") return !!(coerceHubValue(entry.morning) && coerceHubValue(entry.night));
-  if(name==="Reading") return !!coerceHubValue(entry.value);
   if(name==="NoPMO"){
     const value=coerceHubValue(entry.value);
     return !!(value && (value!=="no" || entry.tier));
@@ -5073,6 +5501,7 @@ function renderEntryHub(){
     </div>
     <div class="divider"></div>
     <div class="hub-block">
+      <div class="hub-row">${hubLabel("NoPMO")}<div class="hub-controls">${yn("NoPMO","",false)}<span class="hub-extra">${hubChoice("Beta",entryHub.NoPMO.tier==="beta","tiny nopmo-beta",`setHubNoPMOTier('beta')`,entryHub.NoPMO.value!=="no")}${hubChoice("Alpha",entryHub.NoPMO.tier==="alpha","tiny nopmo-alpha",`setHubNoPMOTier('alpha')`,entryHub.NoPMO.value!=="no")}</span></div></div>
       <div class="hub-row">
         ${hubLabel("Sleep")}
         <div class="hub-controls hub-sleep-controls">
@@ -5090,17 +5519,15 @@ function renderEntryHub(){
           </div>
         </div>
       </div>
-      <div class="hub-row">${hubLabel("Workout")}<div class="hub-controls"><span class="hub-label">Gym</span>${yn("Workout","gym",true)}<span class="hub-label">Cardio</span>${yn("Workout","cardio",true)}</div></div>
+      <div class="hub-row">${hubLabel("Workout")}<div class="hub-controls"><span class="hub-label">Gym</span>${yn("Workout","gym",true)}<span class="hub-label">Cardio</span>${yn("Workout","cardio",true)}<span class="hub-label">Calisthenics</span>${yn("Workout","calisthenics",true)}</div></div>
       <div class="hub-row">${hubLabel("Meditation")}<div class="hub-controls"><span class="hub-label">Morning</span>${yn("Meditation","morning",false)}<span class="hub-label">Night</span>${yn("Meditation","night",false)}</div></div>
       <div class="hub-row">${hubLabel("Diet")}<div class="hub-controls">${yn("Diet","",true)}</div></div>
-      <div class="hub-row">${hubLabel("NoPMO")}<div class="hub-controls">${yn("NoPMO","",false)}<span class="hub-extra">${hubChoice("Beta",entryHub.NoPMO.tier==="beta","tiny nopmo-beta",`setHubNoPMOTier('beta')`,entryHub.NoPMO.value!=="no")}${hubChoice("Alpha",entryHub.NoPMO.tier==="alpha","tiny nopmo-alpha",`setHubNoPMOTier('alpha')`,entryHub.NoPMO.value!=="no")}</span></div></div>
     </div>
     <div class="divider"></div>
     <div class="hub-block">
       <div class="hub-row">${hubLabel("Scrolling")}<div class="hub-controls">${yn("Scrolling","",true)}</div></div>
       <div class="hub-row">${hubLabel("Journaling")}<div class="hub-controls">${yn("Journaling","",true)}</div></div>
-      <div class="hub-row">${hubLabel("Reading")}<div class="hub-controls">${yn("Reading","",true)}</div></div>
-      <div class="hub-row">${hubLabel("Calisthenics")}<div class="hub-controls">${yn("Calisthenics","",true)}</div></div>
+      <div class="hub-row">${hubLabel("Stillness")}<div class="hub-controls">${yn("Stillness","",true)}</div></div>
     </div>`;
 }
 function setEntrySavedState(saved){
@@ -5109,17 +5536,18 @@ function setEntrySavedState(saved){
 }
 function setHubValue(sys,value){
   entryHub[sys].value=value;
-  if(sys==="Reading" && value!=="yes") entryHub.Reading.duration=null;
+  
   if(sys==="NoPMO" && value!=="no") entryHub.NoPMO.tier="";
   setEntrySavedState(false);
+  markDirty();
   renderEntryHub();
 }
-function setHubField(sys,field,value){entryHub[sys][field]=value;setEntrySavedState(false);renderEntryHub();}
-function setHubReadingDuration(value){entryHub.Reading.duration=value;setEntrySavedState(false);renderEntryHub();}
-function setHubNoPMOTier(tier){entryHub.NoPMO.tier=tier;setEntrySavedState(false);renderEntryHub();}
-function chooseHubSleepQuality(value){entryHub.Sleep.quality=String(value);closeNotionSelects();setEntrySavedState(false);renderEntryHub();}
-function chooseHubSleepBand(band){entryHub.Sleep.durationBand=band;closeNotionSelects();setEntrySavedState(false);renderEntryHub();}
-function chooseHubSleepWake(time){entryHub.Sleep.wakeTime=time;closeNotionSelects();setEntrySavedState(false);renderEntryHub();}
+function setHubField(sys,field,value){entryHub[sys][field]=value;setEntrySavedState(false);markDirty();renderEntryHub();}
+function setHubReadingDuration(value){entryHub.Reading.duration=value;setEntrySavedState(false);markDirty();renderEntryHub();}
+function setHubNoPMOTier(tier){entryHub.NoPMO.tier=tier;setEntrySavedState(false);markDirty();renderEntryHub();}
+function chooseHubSleepQuality(value){entryHub.Sleep.quality=String(value);closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
+function chooseHubSleepBand(band){entryHub.Sleep.durationBand=band;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
+function chooseHubSleepWake(time){entryHub.Sleep.wakeTime=time;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
 async function loadEntryHub(){
   if(currentLayer===2){
     entryOutcomes=blankOutcomes();
@@ -5135,7 +5563,7 @@ async function loadEntryHub(){
     return;
   }
   entryHub=blankEntryHub();
-  const [morning,night,sleep,workout,meditation,diet,scrolling,journaling,reading,calisthenics,nofap]=await Promise.all([
+  const [morning,night,sleep,workout,meditation,diet,scrolling,journaling,stillness,nofap]=await Promise.all([
     getEntries("Morning",selectedDate,selectedDate),
     getEntries("Night",selectedDate,selectedDate),
     getEntries("Sleep",selectedDate,selectedDate),
@@ -5144,8 +5572,7 @@ async function loadEntryHub(){
     getEntries("Diet",selectedDate,selectedDate),
     getEntries("Scrolling",selectedDate,selectedDate),
     getEntries("Journaling",selectedDate,selectedDate),
-    getEntries("Reading",selectedDate,selectedDate),
-    getEntries("Calisthenics",selectedDate,selectedDate),
+    getEntries("Stillness",selectedDate,selectedDate),
     getEntries("NoPMO",selectedDate,selectedDate)
   ]);
   if(morning[selectedDate]?.value!=null && morning[selectedDate].value!=="") entryHub.Morning.value=coerceHubValue(morning[selectedDate].value);
@@ -5158,6 +5585,7 @@ async function loadEntryHub(){
   if(workout[selectedDate]){
     entryHub.Workout.gym=coerceHubValue(workout[selectedDate].gym);
     entryHub.Workout.cardio=coerceHubValue(workout[selectedDate].cardio);
+    entryHub.Workout.calisthenics=coerceHubValue(workout[selectedDate].calisthenics);
   }
   if(meditation[selectedDate]){
     entryHub.Meditation.morning=coerceHubValue(meditation[selectedDate].morning);
@@ -5166,11 +5594,7 @@ async function loadEntryHub(){
   if(diet[selectedDate]?.value!=null && diet[selectedDate].value!=="") entryHub.Diet.value=coerceHubValue(diet[selectedDate].value);
   if(scrolling[selectedDate]?.value!=null && scrolling[selectedDate].value!=="") entryHub.Scrolling.value=coerceHubValue(scrolling[selectedDate].value);
   if(journaling[selectedDate]?.value!=null && journaling[selectedDate].value!=="") entryHub.Journaling.value=coerceHubValue(journaling[selectedDate].value);
-  if(reading[selectedDate]){
-    entryHub.Reading.value=coerceHubValue(reading[selectedDate].value);
-    entryHub.Reading.duration=reading[selectedDate].duration||null;
-  }
-  if(calisthenics[selectedDate]?.value!=null && calisthenics[selectedDate].value!=="") entryHub.Calisthenics.value=coerceHubValue(calisthenics[selectedDate].value);
+  if(stillness[selectedDate]?.value!=null && stillness[selectedDate].value!=="") entryHub.Stillness.value=coerceHubValue(stillness[selectedDate].value);
   if(nofap[selectedDate]){
     entryHub.NoPMO.value=coerceHubValue(nofap[selectedDate].value);
     entryHub.NoPMO.tier=nofap[selectedDate].tier||"";
@@ -5185,6 +5609,7 @@ async function loadEntryHub(){
   renderOutcomeHub();
   setEntrySavedState(false);
   syncSelectedDateTick();
+  setSaveStatus("saved");
 }
 function renderOutcomeHub(){
   const body=document.getElementById("outcomeHubBody");
@@ -5205,9 +5630,10 @@ function renderOutcomeHub(){
 function setOutcomeScore(name, value){
   entryOutcomes[name]=String(entryOutcomes[name])===String(value)?"":String(value);
   setEntrySavedState(false);
+  markDirty();
   renderOutcomeHub();
 }
-async function saveEntryHub(){
+async function saveEntryHub(silent=false){
   const writes=[];
   if(currentLayer===2){
     const outcomeScores={};
@@ -5215,46 +5641,60 @@ async function saveEntryHub(){
     Object.keys(entryOutcomes).forEach(key=>{
       if(entryOutcomes[key]!==""){outcomeScores[key]=Number(entryOutcomes[key]);hasOutcomes=true;}
     });
-    if(!hasOutcomes){alert("Select at least one outcome before saving.");return;}
+    if(!hasOutcomes){
+      if(!silent) alert("Select at least one outcome before saving.");
+      return silent ? true : false;
+    }
     writes.push(saveSystemEntry(currentOutcomeSystem(),selectedDate,{scores:outcomeScores,scope:productivityEntryView}));
-    await Promise.all(writes);
+    const results = await Promise.all(writes);
     await renderDateStrip("entryHubDateStrip");
-    flashSaved(document.getElementById("saveEntryHubBtn"));
-    return;
+    if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
+    setEntrySavedState(true);
+    return results.every(Boolean);
   }
+  // Partial saves allowed
   if(entryHub.Morning.value) writes.push(saveSystemEntry("Morning",selectedDate,{value:entryHub.Morning.value}));
   if(entryHub.Night.value) writes.push(saveSystemEntry("Night",selectedDate,{value:entryHub.Night.value}));
-  if(entryHub.Sleep.durationBand && entryHub.Sleep.quality){
+  if(entryHub.Sleep.durationBand || entryHub.Sleep.quality || entryHub.Sleep.wakeTime){
     const band=sleepDurationBands[entryHub.Sleep.durationBand];
-    writes.push(saveSystemEntry("Sleep",selectedDate,{hours:band.hours,durationBand:entryHub.Sleep.durationBand,quality:parseInt(entryHub.Sleep.quality),wakeTime:entryHub.Sleep.wakeTime||""}));
+    writes.push(saveSystemEntry("Sleep",selectedDate,{
+      hours: band ? band.hours : null,
+      durationBand: entryHub.Sleep.durationBand || "",
+      quality: entryHub.Sleep.quality ? parseInt(entryHub.Sleep.quality) : null,
+      wakeTime: entryHub.Sleep.wakeTime || ""
+    }));
   }
-  if(entryHub.Workout.gym && entryHub.Workout.cardio){
+  if(entryHub.Workout.gym || entryHub.Workout.cardio || entryHub.Workout.calisthenics){
     const existing=(await getEntries("Workout",selectedDate,selectedDate))[selectedDate]||{};
     writes.push(saveSystemEntry("Workout",selectedDate,{
-      gym:entryHub.Workout.gym,
-      gymTime:entryHub.Workout.gym==="yes"?existing.gymTime||"":"",
-      cardio:entryHub.Workout.cardio,
-      cardioTime:entryHub.Workout.cardio==="yes"?existing.cardioTime||null:null
+      gym: entryHub.Workout.gym || "",
+      gymTime: entryHub.Workout.gym==="yes" ? (existing.gymTime||"") : "",
+      cardio: entryHub.Workout.cardio || "",
+      cardioTime: entryHub.Workout.cardio==="yes" ? (existing.cardioTime||null) : null,
+      calisthenics: entryHub.Workout.calisthenics || ""
     }));
   }
-  if(entryHub.Meditation.morning && entryHub.Meditation.night){
+  if(entryHub.Meditation.morning || entryHub.Meditation.night){
     const existing=(await getEntries("Meditation",selectedDate,selectedDate))[selectedDate]||{};
     writes.push(saveSystemEntry("Meditation",selectedDate,{
-      morning:entryHub.Meditation.morning,
-      morningTime:entryHub.Meditation.morning==="yes"?existing.morningTime||null:null,
-      night:entryHub.Meditation.night,
-      nightTime:entryHub.Meditation.night==="yes"?existing.nightTime||null:null
+      morning: entryHub.Meditation.morning || "",
+      morningTime: entryHub.Meditation.morning==="yes" ? (existing.morningTime||null) : null,
+      night: entryHub.Meditation.night || "",
+      nightTime: entryHub.Meditation.night==="yes" ? (existing.nightTime||null) : null
     }));
   }
-  ["Diet","Scrolling","Journaling","Calisthenics"].forEach(name=>{
+  ["Diet","Scrolling","Journaling","Stillness"].forEach(name=>{
     if(entryHub[name].value) writes.push(saveSystemEntry(name,selectedDate,{value:entryHub[name].value}));
   });
-  if(entryHub.Reading.value){
-    writes.push(saveSystemEntry("Reading",selectedDate,{value:entryHub.Reading.value}));
-  }
   if(entryHub.NoPMO.value){
-    if(entryHub.NoPMO.value==="no" && !entryHub.NoPMO.tier){alert("Please select Beta or Alpha for NoPMO.");return;}
-    writes.push(saveSystemEntry("NoPMO",selectedDate,{value:entryHub.NoPMO.value,tier:entryHub.NoPMO.value==="no"?entryHub.NoPMO.tier:""}));
+    if(entryHub.NoPMO.value==="no" && !entryHub.NoPMO.tier && !silent){
+      alert("Please select Beta or Alpha for NoPMO.");
+      return false;
+    }
+    writes.push(saveSystemEntry("NoPMO",selectedDate,{
+      value: entryHub.NoPMO.value,
+      tier: entryHub.NoPMO.value==="no" ? (entryHub.NoPMO.tier||"") : ""
+    }));
   }
   const outcomeScores={};
   let hasOutcomes=false;
@@ -5262,10 +5702,15 @@ async function saveEntryHub(){
     if(entryOutcomes[key]!==""){outcomeScores[key]=Number(entryOutcomes[key]);hasOutcomes=true;}
   });
   if(hasOutcomes) writes.push(saveSystemEntry("Outcomes",selectedDate,{scores:outcomeScores}));
-  if(!writes.length){alert("Select at least one system or outcome before saving.");return;}
-  await Promise.all(writes);
+  if(!writes.length){
+    if(!silent) alert("Select at least one system or outcome before saving.");
+    return silent ? true : false;
+  }
+  const results = await Promise.all(writes);
   await renderDateStrip("entryHubDateStrip");
   setEntrySavedState(true);
+  if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
+  return results.every(Boolean);
 }
 function startOfWeekMonday(date){
   const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
@@ -5685,9 +6130,11 @@ async function renderEngineDashboard(systemName){
   if(systemName==="Workout"){
     const gymYes=logged.filter(d=>data[d].gym==="yes");
     const cardioYes=logged.filter(d=>data[d].cardio==="yes");
+    const calisYes=logged.filter(d=>data[d].calisthenics==="yes");
     renderEngineMetrics([
       {label:`GYM DAYS · ${dayCount} DAYS`, value:String(gymYes.length), small:`of ${logged.length} logged`},
       {label:`CARDIO DAYS · ${dayCount} DAYS`, value:String(cardioYes.length), small:`of ${logged.length} logged`},
+      {label:`CALISTHENICS DAYS · ${dayCount} DAYS`, value:String(calisYes.length), small:`of ${logged.length} logged`},
       {label:"DAYS LOGGED", value:String(logged.length), small:`of ${dayCount}`},
       {label:"LOGGING CONSISTENCY", value:consistency, small:rangeLabel.toLowerCase()}
     ]);
@@ -5699,6 +6146,7 @@ async function renderEngineDashboard(systemName){
     };
     charts.appendChild(renderChartCard("Gym", renderBarChart("gymChart", dates, date=>ynBar(data[date]?.gym))));
     charts.appendChild(renderChartCard("Cardio", renderBarChart("cardioChart", dates, date=>ynBar(data[date]?.cardio))));
+    charts.appendChild(renderChartCard("Calisthenics", renderBarChart("calisthenicsChart", dates, date=>ynBar(data[date]?.calisthenics))));
     return;
   }
 
@@ -6073,6 +6521,7 @@ function gameRenderActivitySummary(arr){
 }
 
 async function showGameDomain(section){
+  if(typeof syncDomainNotesBtn==="function") syncDomainNotesBtn();
   const domainShell=document.getElementById("domainWorkspaceShell");
   if(domainShell) domainShell.classList.add("is-domain-active");
   hideWorkspacePages();
@@ -6120,6 +6569,7 @@ selectDomainSection = async function(section){
   const isDomain = currentLayer === 3 && currentItem > 0;
   const name = (layerItems[3] || [])[currentItem - 1] || "";
   if(isDomain && name === "Game" && (section === "entry" || section === "dashboard")){
+    syncDomainNotesBtn();
     tabEl("dashboardTab").classList.toggle("active", section === "dashboard");
     tabEl("analyticsTab").classList.remove("active");
     await showGameDomain(section);
@@ -6142,8 +6592,8 @@ renderWorkspace = async function(){
     let section = domainSection;
     if(currentPage === "dashboard" || currentPage === "analytics") section = "dashboard";
     if(currentPage === "entry") section = "entry";
-    if(section === "definition"){
-      // fall through to original for definition
+    if(section === "definition" || section === "notes"){
+      // fall through to original for definition / notes
     } else if(section === "entry" || section === "dashboard"){
       await showGameDomain(section);
       return;
@@ -6501,6 +6951,156 @@ renderWorkspace = async function(){
   resetWritingPlaceholderStyles();
   return renderWorkspaceWithWriting();
 };
+
+
+// Fitness Domain Workspace integration
+function resetFitnessPlaceholderStyles(){
+  const ph=document.getElementById("placeholderPage");
+  if(!ph) return;
+  ph.style.textAlign=""; ph.style.padding=""; ph.style.background="";
+  ph.style.border=""; ph.style.boxShadow=""; ph.style.minHeight="";
+}
+function showFitnessSubView(key){
+  document.querySelectorAll("#fitnessDomainPage .fitness-subtab").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.fitness===key);
+  });
+  document.querySelectorAll("#fitnessDomainPage .fitness-panel").forEach(panel=>{
+    panel.classList.remove("active");
+  });
+  const map={
+    resistance:"fitnessResistancePanel",
+    cardio:"fitnessCardioPanel",
+    calisthenics:"fitnessCalisthenicsPanel",
+    swimming:"fitnessSwimmingPanel",
+    sports:"fitnessSportsPanel"
+  };
+  const id=map[key];
+  if(id){
+    const el=document.getElementById(id);
+    if(el) el.classList.add("active");
+  }
+}
+function initFitnessSubtabs(){
+  const tabs=document.getElementById("fitnessSubtabs");
+  if(!tabs || tabs.dataset.bound) return;
+  tabs.dataset.bound="1";
+  tabs.addEventListener("click", e=>{
+    const btn=e.target.closest(".fitness-subtab");
+    if(!btn) return;
+    showFitnessSubView(btn.dataset.fitness);
+  });
+}
+
+const FITNESS_NOTE_DATE = "1970-01-04";
+const FITNESS_NOTE_KEYS = ["Resistance","Cardio","Calisthenics","Swimming","Sports"];
+function fitnessNoteSystem(key){ return "Fitness " + key; }
+function fitnessNoteTextId(key){ return "fitness" + key + "Text"; }
+function fitnessNoteSaveBtnId(key){ return "saveFitness" + key; }
+
+async function loadFitnessNotes(){
+  if(!currentUser) return;
+  for(const key of FITNESS_NOTE_KEYS){
+    const system = fitnessNoteSystem(key);
+    const rows = await getEntries(system, FITNESS_NOTE_DATE, FITNESS_NOTE_DATE);
+    const saved = rows[FITNESS_NOTE_DATE];
+    const box = document.getElementById(fitnessNoteTextId(key));
+    if(box) box.value = (saved && typeof saved.text === "string") ? saved.text : "";
+    const btn = document.getElementById(fitnessNoteSaveBtnId(key));
+    if(btn) btn.classList.remove("saved");
+  }
+}
+
+async function saveFitnessNote(key){
+  if(!currentUser){ alert("Please log in first."); return; }
+  const box = document.getElementById(fitnessNoteTextId(key));
+  if(!box) return;
+  const text = box.value;
+  const ok = await saveSystemEntry(fitnessNoteSystem(key), FITNESS_NOTE_DATE, {text});
+  if(ok){
+    const btn = document.getElementById(fitnessNoteSaveBtnId(key));
+    if(btn) flashSaved(btn);
+  }
+}
+
+async function showFitnessDomain(section){
+  const shell=document.getElementById("domainWorkspaceShell");
+  if(shell) shell.classList.add("is-domain-active");
+  hideWorkspacePages();
+  const ph=document.getElementById("placeholderPage");
+  if(ph) ph.style.display="none";
+  const nav=document.getElementById("domainSectionNav");
+  if(nav) nav.style.display="flex";
+  const panel=document.getElementById("domainSectionPanel");
+  if(panel) panel.style.display="none";
+  const generic=document.getElementById("genericPlaceholderContent");
+  if(generic) generic.style.display="none";
+  const game=document.getElementById("gameDomainPage");
+  if(game) game.style.display="none";
+  const writing=document.getElementById("writingDomainPage");
+  if(writing) writing.style.display="none";
+  const fitness=document.getElementById("fitnessDomainPage");
+  if(fitness) fitness.style.display=section==="definition"?"none":"block";
+  document.getElementById("workspaceTitle").textContent="Fitness";
+  document.getElementById("workspaceSub").textContent="";
+  document.querySelectorAll("#domainSectionNav .domain-section-btn").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.domainSection===section);
+  });
+  const entryView=document.getElementById("fitnessEntryView");
+  const dashView=document.getElementById("fitnessDashboardView");
+  if(entryView) entryView.classList.toggle("active", section==="entry");
+  if(dashView) dashView.classList.toggle("active", section==="dashboard");
+  if(section==="entry"){
+    initFitnessSubtabs();
+    // Ensure one is active
+    const active=document.querySelector("#fitnessDomainPage .fitness-subtab.active");
+    if(active) showFitnessSubView(active.dataset.fitness);
+    else showFitnessSubView("resistance");
+    await loadFitnessNotes();
+  }
+  if(section==="definition"){
+    if(fitness) fitness.style.display="none";
+  }
+}
+const selectDomainSectionWithFitness = selectDomainSection;
+selectDomainSection = async function(section){
+  const isFitness=currentLayer===3 && ((layerItems[3]||[])[currentItem-1]||"")==="Fitness";
+  if(isFitness && section==="definition"){
+    domainSection=section;
+    workspaceMode="system";
+    currentPage="definition";
+    const fitness=document.getElementById("fitnessDomainPage");
+    if(fitness) fitness.style.display="none";
+    return selectDomainSectionWithFitness("definition");
+  }
+  if(isFitness && ["entry","dashboard"].includes(section)){
+    domainSection=section; workspaceMode="system"; currentPage=section;
+    tabEl("dashboardTab").classList.toggle("active", section==="dashboard");
+    tabEl("analyticsTab").classList.remove("active");
+    await showFitnessDomain(section);
+    return;
+  }
+  const fitness=document.getElementById("fitnessDomainPage");
+  if(fitness) fitness.style.display="none";
+  resetFitnessPlaceholderStyles();
+  return selectDomainSectionWithFitness(section);
+};
+const renderWorkspaceWithFitness = renderWorkspace;
+renderWorkspace = async function(){
+  const isFitness=!osMode && currentUser && currentLayer===3 &&
+    (((layerItems[3]||[])[currentItem-1]||"")==="Fitness") && workspaceMode==="system";
+  if(isFitness){
+    let section=domainSection;
+    if(currentPage==="dashboard" || currentPage==="analytics") section="dashboard";
+    if(currentPage==="entry") section="entry";
+    await showFitnessDomain(section);
+    return;
+  }
+  const fitness=document.getElementById("fitnessDomainPage");
+  if(fitness) fitness.style.display="none";
+  resetFitnessPlaceholderStyles();
+  return renderWorkspaceWithFitness();
+};
+
 
 let savedTheme="dark";
 try{savedTheme=localStorage.getItem("personalOS_theme")||"dark";}catch(e){}
